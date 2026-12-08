@@ -1,0 +1,857 @@
+/* ==========================================================================
+   THOF WOMAN — Route-Specific Layouts & Interactive Components
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. HOME — THE ATELIER LETTER (2844px Overhead Film Surface)
+   -------------------------------------------------------------------------- */
+
+.atelier-film-section {
+  position: relative;
+  width: 100%;
+  min-height: var(--film-height);
+  background-color: var(--color-void);
+  overflow: hidden;
+}
+
+.atelier-film-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.atelier-film-image,
+.atelier-film-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0px;
+}
+
+.atelier-film-video {
+  opacity: 0;
+}
+
+.atelier-film-image {
+  transform: scale(1.03);
+}
+
+@keyframes atelier-drift {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-0.6%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .atelier-film-image[data-playing="true"] {
+    animation: atelier-drift 26s ease-in-out infinite;
+  }
+}
+
+.atelier-film-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.42) 25%,
+    rgba(0, 0, 0, 0.62) 52%,
+    rgba(0, 0, 0, 0.9) 78%,
+    #000000 100%
+  );
+}
+
+.film-grain-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.atelier-film-foreground {
+  position: relative;
+  z-index: 10;
+  min-height: var(--film-height);
+  padding-top: 20vh;
+  padding-bottom: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Mobile: editorial column shifts to the right half of the film */
+.manifesto-column {
+  margin-left: auto;
+  width: 66%;
+  max-width: 400px;
+  padding-right: var(--page-gutter);
+}
+
+@media (min-width: 768px) {
+  .manifesto-column {
+    margin-left: auto;
+    margin-right: auto;
+    width: 400px;
+    padding-right: 0;
+  }
+}
+
+.manifesto-title {
+  margin: 0;
+  color: var(--color-sheet-white);
+}
+
+.manifesto-stack {
+  margin-top: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.manifesto-paragraph {
+  margin: 0;
+  color: var(--color-sheet-white);
+}
+
+.manifesto-signoff {
+  margin: 0;
+  color: var(--color-thof-yellow);
+}
+
+/* Scroll reveal (defaults visible under reduced-motion) */
+.manifesto-reveal {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .manifesto-reveal[data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  .manifesto-reveal[data-reveal="visible"] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .manifesto-reveal {
+    transition:
+      opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.manifesto-actions {
+  margin-top: 64px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.manifesto-link-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--color-sheet-white);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+  transition: opacity 0.2s ease;
+}
+
+.manifesto-link-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--color-muted-gray);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.manifesto-link-primary:hover,
+.manifesto-link-secondary:hover {
+  opacity: 0.75;
+}
+
+/* Instagram @thof_woman embed inside manifesto column */
+.instagram-embed {
+  margin-top: 96px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-button);
+  background-color: rgba(0, 0, 0, 0.72);
+}
+
+.instagram-embed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.instagram-badge {
+  padding: 4px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-button);
+  color: var(--color-sheet-white);
+  text-transform: uppercase;
+}
+
+.instagram-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.instagram-tile {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.instagram-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: transform 0.3s ease;
+}
+
+.instagram-tile:hover img {
+  transform: scale(1.05);
+}
+
+.instagram-embed-foot {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.instagram-follow-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--color-sheet-white);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.film-toggle-wrap {
+  padding: 0 var(--page-gutter);
+}
+
+.film-toggle-btn {
+  min-height: 48px;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--color-sheet-white);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: var(--radius-button);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.film-toggle-btn:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+/* --------------------------------------------------------------------------
+   2. LIGHT EDITORIAL ROUTES (Collection, Story, Process, Lookbook, FAQ)
+   -------------------------------------------------------------------------- */
+
+.light-route-main {
+  padding: 120px var(--page-gutter) var(--section-gap);
+}
+
+.stack-40 {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.stack-16 {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Collection Hero */
+.collection-hero {
+  padding: 100px var(--page-gutter) 64px;
+}
+
+.still-life-figure {
+  margin: 0 auto;
+  max-width: 920px;
+}
+
+.still-life-stage {
+  padding: 32px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.still-life-svg {
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+}
+
+.still-life-caption {
+  text-align: center;
+  color: var(--color-graphite);
+  text-transform: uppercase;
+  padding-bottom: 16px;
+}
+
+.collection-requirements {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.collection-req-text {
+  margin: 0;
+  max-width: 520px;
+  color: var(--color-graphite);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.12px;
+}
+
+.atelier-notes-section {
+  padding: var(--section-gap) var(--page-gutter);
+}
+
+.section-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.atelier-note-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .atelier-note-card {
+    grid-template-columns: 260px 1fr;
+  }
+}
+
+.note-left-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.note-squircle {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-icon);
+  background-color: var(--color-panel-wash);
+  box-shadow: var(--shadow-note-icon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.note-edition-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--color-void);
+}
+
+.note-right-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.note-bullets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.note-bullets li {
+  position: relative;
+  padding-left: 27px;
+  color: var(--thof-gray2);
+}
+
+.note-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 11px;
+  width: 3px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background-color: var(--thof-gray2);
+}
+
+.note-spec-drawer {
+  width: 100%;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-panel-wash);
+}
+
+.note-spec-drawer[hidden] {
+  display: none;
+}
+
+.note-notice {
+  width: 100%;
+  padding: 4px 0 4px 16px;
+  border-left: 3px solid var(--color-accent-olive);
+}
+
+/* Story Documentary Grid */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.plate-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .plate-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.documentary-plate {
+  margin: 0;
+  padding: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.documentary-plate-meta {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.story-divider-row {
+  padding-top: 20px;
+  border-top: 1px solid var(--color-etch-line);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .story-divider-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Process Bolted Instrument Panels */
+.bolted-panel {
+  position: relative;
+}
+
+.screw-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-etch-line);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+}
+
+.screw-tl { top: 12px; left: 12px; }
+.screw-tr { top: 12px; right: 12px; }
+.screw-bl { bottom: 12px; left: 12px; }
+.screw-br { bottom: 12px; right: 12px; }
+
+.sunken-readout-well {
+  margin-top: 32px;
+  padding: 32px 20px;
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.process-panel-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.process-badge-inactive {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-panel-wash);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: var(--color-etch-line);
+  text-transform: uppercase;
+}
+
+.process-panel-foot {
+  padding-top: 16px;
+  border-top: 1px solid var(--color-etch-line);
+}
+
+.copy-spec-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-panel-wash);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: var(--color-void);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Lookbook Full-Bleed Grayscale Rows */
+.lookbook-main {
+  padding: 120px 0 var(--section-gap);
+}
+
+.lookbook-intro {
+  padding: 0 var(--page-gutter) 48px;
+}
+
+.lookbook-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.lookbook-plate-wrap {
+  width: 100%;
+  background-color: var(--color-studio-gray);
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+}
+
+.lookbook-plate-img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  filter: grayscale(100%);
+  border-radius: var(--radius-panel);
+}
+
+@media (min-width: 768px) {
+  .lookbook-plate-img {
+    height: 520px;
+  }
+}
+
+.lookbook-plate-copy {
+  padding: 24px var(--page-gutter) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* FAQ / Contact */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .contact-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.mono-spec-box {
+  margin-top: 8px;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-panel-wash);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   3. BOOK A FITTING — THE BLACK ROUTE (Void #000000, Zero Shadows)
+   -------------------------------------------------------------------------- */
+
+.booking-main {
+  padding: 96px 0 var(--section-gap);
+  background-color: var(--color-void);
+}
+
+.sprocket-bar {
+  position: relative;
+  width: 100%;
+  padding: 16px 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.sprocket-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 1px dashed #1f1f1f;
+}
+
+.sprocket-dots {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0 var(--page-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sprocket-square {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-seam-dot);
+}
+
+.booking-inner {
+  margin-top: 40px;
+  padding: 0 var(--page-gutter);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.booking-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+@media (min-width: 768px) {
+  .booking-hero {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+/* 240x60 0px-radius primary reveal button on Void */
+.void-reveal-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 240px;
+  height: 60px;
+  border-radius: 0px;
+  border: 1px solid var(--color-sheet-white);
+  background-color: var(--color-sheet-white);
+  color: var(--color-void);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 36px;
+  letter-spacing: 0.48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.void-reveal-btn__inner {
+  width: 100%;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-void);
+  color: var(--color-sheet-white);
+  transition: background-color 0.28s ease, color 0.28s ease;
+}
+
+.void-reveal-btn:hover .void-reveal-btn__inner,
+.void-reveal-btn:focus-visible .void-reveal-btn__inner {
+  background-color: transparent;
+  color: var(--color-void);
+}
+
+.booking-details-grid {
+  padding-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 40px;
+  column-gap: 64px;
+}
+
+@media (min-width: 768px) {
+  .booking-details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.booking-form-section {
+  padding-top: 32px;
+  border-top: 1px solid #1f1f1f;
+}
+
+.booking-form-wrap {
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.booking-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .booking-form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.void-field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.void-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  background-color: var(--color-void);
+  border: 1px solid var(--color-sheet-white);
+  border-radius: 0px;
+  color: var(--color-sheet-white);
+}
+
+.void-input[type="date"] {
+  color-scheme: dark;
+}
+
+.void-input option {
+  background-color: var(--color-void);
+  color: var(--color-sheet-white);
+}
+
+/* Lit Fitting Well + 180x48 Signal Yellow Submit */
+.lit-fitting-well {
+  display: inline-flex;
+  padding: 6px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow-lit-well);
+}
+
+.signal-yellow-btn {
+  width: 180px;
+  height: 48px;
+  border-radius: var(--radius-card);
+  background-color: var(--color-signal-yellow);
+  border: 1px solid var(--color-bevel-gold);
+  color: var(--color-void);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.12px;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.signal-yellow-btn:hover {
+  filter: brightness(1.03);
+}
+
+.booking-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  padding-top: 8px;
+}
+
+.booking-confirmation {
+  padding: 24px;
+  border: 1px solid var(--color-sheet-white);
+  background-color: var(--color-void);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.booking-confirmation[hidden] {
+  display: none;
+}
